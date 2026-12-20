@@ -1,6 +1,6 @@
 # k-template-scaffold
 
-K0374 · 目录脚手架 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0374 · 目录脚手架 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 目录脚手架规划器，展开模板化相对文件路径列表，严格拒绝路径穿越 (..)、绝对路径与重复目标文件冲突。
 
@@ -11,7 +11,7 @@ K0374 · 目录脚手架 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import template_scaffold;`：
 
 ```sh
-k add kense-labs/k-template-scaffold --version "^0.1.0"
+k add kense-labs/k-template-scaffold --version "^0.1.1"
 k lock
 k audit
 ```
