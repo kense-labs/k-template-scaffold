@@ -1,7 +1,7 @@
 namespace template_scaffold;
 
 import std;
-import .internal.core;
+import .internal.template_scaffold_core;
 
 struct ScaffoldTree {
     paths: u8[..47][16] = [""; 16],
@@ -17,7 +17,7 @@ fn scaffold_diagnostic(rc: i64) -> const u8[:] {
 
 fn create_tree(spec: const u8[:], pkg_name: const u8[:], out: ScaffoldTree&) -> i64 {
     var next = ScaffoldTree { .. };
-    if !core::safe_rel(pkg_name) {
+    if !template_scaffold_core::safe_rel(pkg_name) {
         return 1;
     }
     for raw in split(spec, '\n') {
@@ -34,7 +34,7 @@ fn create_tree(spec: const u8[:], pkg_name: const u8[:], out: ScaffoldTree&) -> 
         } else {
             rendered.append(line);
         }
-        if !core::safe_rel(rendered[..]) {
+        if !template_scaffold_core::safe_rel(rendered[..]) {
             return 1;
         }
         var dup = false;

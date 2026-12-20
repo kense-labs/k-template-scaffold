@@ -1,4 +1,4 @@
-namespace core;
+namespace template_scaffold_core;
 
 import std;
 
