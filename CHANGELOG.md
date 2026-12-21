@@ -2,6 +2,14 @@
 
 All notable changes to `k-template-scaffold` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `is_safe_path`, `has_path`, `add_path`, and `clear_tree`.
+
+### Changed
+- Direct line scanning and fixed-buffer `{pkg}` substitution without per-line heap allocations.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

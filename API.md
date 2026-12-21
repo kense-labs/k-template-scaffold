@@ -3,8 +3,12 @@
 建议导入名为 `template_scaffold`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-create_tree(input, options) -> Result
-scaffold_diagnostic(error) -> Diagnostic
+create_tree(spec, pkg_name, out) -> i64
+is_safe_path(p) -> bool
+has_path(tree, path) -> bool
+add_path(tree, path) -> i64
+clear_tree(tree)
+scaffold_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -31,4 +31,18 @@ fn main() {
             }
         }
     }
+
+    // Exercise is_safe_path, add_path, has_path, clear_tree
+    var t2 = template_scaffold::ScaffoldTree { .. };
+    let safe_ok = template_scaffold::is_safe_path("a/b.k") && !template_scaffold::is_safe_path("../b.k");
+    law(idx, true, safe_ok, safe_ok);
+    idx += 1;
+
+    let rc_add = template_scaffold::add_path(t2, "a/b.k");
+    let has_ab = template_scaffold::has_path(t2, "a/b.k");
+    law(idx, true, rc_add == 0 && has_ab, t2.count == 1);
+    idx += 1;
+
+    template_scaffold::clear_tree(t2);
+    law(idx, true, t2.count == 0 && !template_scaffold::has_path(t2, "a/b.k"), true);
 }
