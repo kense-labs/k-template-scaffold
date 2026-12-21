@@ -26,11 +26,11 @@ fn create_tree(spec: const u8[:], pkg_name: const u8[:], out: ScaffoldTree&) -> 
             continue;
         }
         var rendered = str("");
-        let pos = find(line, "{pkg}");
+        let pos = template_scaffold_core::_k_find(line, "{pkg}");
         if pos >= 0 {
-            rendered.append(line[..pos]);
+            rendered.append(template_scaffold_core::_k_sub(line, 0, pos));
             rendered.append(pkg_name);
-            rendered.append(line[pos + 5..]);
+            rendered.append(template_scaffold_core::_k_sub(line, pos + 5, line.len));
         } else {
             rendered.append(line);
         }
