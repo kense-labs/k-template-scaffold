@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `ff7779afc459d30de72c9acd0b4fdd2555f70660`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `5887a3f3e774aa2027c6e1fe8c1f7532f84891e4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为目录脚手架规划器，展开模板化相对文件路径列表，严格拒绝路径穿越 (..)、绝对路径与重复目标文件冲突。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 1 个，为假的有 15 个。
+- [独立判据及枚举](model.k) 生成 19 个观察值，期望为真的有 4 个，为假的有 15 个。
 - 输入边界为覆盖合法路径集、重复路径冲突、.. 穿越路径与绝对路径共 32 组样本。
-- 契约文件 SHA-256 为 `c5167384cbb42d8d48b472b7f84df5beedbd03ce2668a5aeba7c2f59a69d706d`。
+- 契约文件 SHA-256 为 `cd82d46d07ba510b1fc18e4f74e43babbcf9425698c832cba833f2555e5f53a4`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
+states: 37 generated, 19 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=18 Evaluate=18
 VERDICT: PASS
-states: 33 generated, 17 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=16 Evaluate=16
+states: 39 generated, 20 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=19 Evaluate=19
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if dup {` 改为 `if dup && false {` 后，第 12 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if pos >= 0 {` 改为 `if false {` 后，第 8 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
