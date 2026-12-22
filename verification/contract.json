@@ -2,7 +2,14 @@
   "scope": "目录脚手架规划器，展开模板化相对文件路径列表，严格拒绝路径穿越 (..)、绝对路径与重复目标文件冲突。",
   "domain": "覆盖合法路径集、重复路径冲突、.. 穿越路径与绝对路径共 32 组样本。",
   "mutant": [
-    "if dup {",
-    "if dup && false {"
-  ]
+    "if pos >= 0 {",
+    "if false {"
+  ],
+  "verifiedBounds": {
+    "full": 19,
+    "prefix": 18,
+    "previousFull": 16,
+    "previousSource": "ff7779afc459d30de72c9acd0b4fdd2555f70660",
+    "preservedRowsSha256": "a64097e5da3b1f2602327d7e3539c0ef6363f54b1010ad84be40c25d1f0a20bd"
+  }
 }
